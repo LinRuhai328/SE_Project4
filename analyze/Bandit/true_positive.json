@@ -1,0 +1,35 @@
+{
+    "1": {
+        "CWE": "CWE-798",
+        "name": "HardcodedPassword",
+        "File": "ledger/report_export.py",
+        "Line": "15",
+        "At": "ADMIN_PASSWORD = \"admin123\"  # D2: 硬编码口令 CWE-798",
+        "Tool": "B105",
+        "Severity": "LOW",
+        "Confidence": "MEDIUM",
+        "Verified": "口令明文写在源码里，任何人读到文件即可拿到"
+    },
+    "2": {
+        "CWE": "CWE-89",
+        "name": "SQLInjection",
+        "File": "ledger/report_export.py",
+        "Line": "20",
+        "At": "sql = (\"SELECT * FROM records WHERE ledger_id='\" + ledger_id +",
+        "Tool": "B608",
+        "Severity": "MEDIUM",
+        "Confidence": "LOW",
+        "Verified": "传入 x' OR '1'='1 时返回全部 2 行，正常参数只返回 1 行"
+    },
+    "3": {
+        "CWE": "CWE-703",
+        "name": "TryExceptPass",
+        "File": "ledger/report_export.py",
+        "Line": "45",
+        "At": "try:",
+        "Tool": "B110",
+        "Severity": "LOW",
+        "Confidence": "HIGH",
+        "Verified": "写不存在的目录时不抛异常，调用方以为成功"
+    }
+}

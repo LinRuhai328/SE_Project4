@@ -1,0 +1,20 @@
+{
+    "1": {
+        "CWE": "CWE-404",
+        "name": "UnclosedFile",
+        "File": "ledger/report_export.py",
+        "Line": "27",
+        "At": "handle = open(path, \"w\", encoding=\"utf-8\")",
+        "Tool": "R1732",
+        "Verified": "gc 回收时抛 ResourceWarning: unclosed file"
+    },
+    "2": {
+        "CWE": "CWE-390",
+        "name": "BroadExceptionCaught",
+        "File": "ledger/report_export.py",
+        "Line": "45",
+        "At": "try:",
+        "Tool": "W0718",
+        "Verified": "与 Bandit B110 指向同一处，Pylint 只说异常太宽，没说被吞"
+    }
+}

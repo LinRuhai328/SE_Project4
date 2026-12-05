@@ -1,0 +1,38 @@
+{
+    "1": {
+        "CWE": "-",
+        "name": "TooFewPublicMethods",
+        "File": "ledger/settlement.py",
+        "Line": "52",
+        "At": "class BudgetService:",
+        "Tool": "R0903",
+        "Why": "服务类只有一个公开方法是有意的，加方法只会让接口变胖"
+    },
+    "2": {
+        "CWE": "-",
+        "name": "TooManyInstanceAttributes",
+        "File": "ledger/models.py",
+        "Line": "203",
+        "At": "class TransactionRecord:",
+        "Tool": "R0902",
+        "Why": "17 个字段就是一条收支记录的业务属性，合并只会丢可读性"
+    },
+    "3": {
+        "CWE": "-",
+        "name": "TooManyArguments",
+        "File": "ledger/records.py",
+        "Line": "73",
+        "At": "def create_draft(",
+        "Tool": "R0913",
+        "Why": "参数是记账的业务字段，包成 dataclass 每次调用都要先构造对象"
+    },
+    "4": {
+        "CWE": "-",
+        "name": "ImportOutsideToplevel",
+        "File": "ledger/store.py",
+        "Line": "508",
+        "At": "        import json",
+        "Tool": "C0415",
+        "Why": "为了避开循环依赖，移到模块顶部会 import 失败"
+    }
+}
