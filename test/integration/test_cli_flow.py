@@ -104,3 +104,16 @@ def test_full_ledger_flow(db, capsys):
     actions = {a["action"] for a in audit}
     assert {"create_ledger", "submit", "approve", "settle"} <= actions
 
+
+def test_integration_error_propagates_as_json(db, capsys):
+    """接口层错误要以 JSON 返回，不能把堆栈抛给调用方。"""
+    code, owner = run(capsys, "--db", db, "user", "add",
+                      "--email", "x@nju.edu.cn", "--name", "甲")
+    code, lg = run(capsys, "--db", db, "ledger", "create",
+                   "--owner", owner["user_id"], "--name", "个人", "--type", "personal")
+    code, payload = run(capsys, "--db", db, "record", "add", "--ledger",
+                        lg["ledger_id"], "--user", owner["user_id"],
+                        "--amount", "-1", "--date", "2026-10-01",
+                        "--category", "CAT-none")
+    assert code == 2
+    assert payload["error"] == "AMOUNT_NOT_POSITIVE"
