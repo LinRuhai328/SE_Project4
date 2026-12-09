@@ -61,3 +61,30 @@ def test_parse_amount_decimal_input(value: Decimal):
 
 @SETTINGS
 @given(st.integers())
+def test_parse_amount_int_input(value: int):
+    try:
+        parse_amount(value)
+    except DomainError:
+        pass
+    except Exception as exc:  # noqa: BLE001
+        pytest.fail("整数 {} 抛出了 {}：{}".format(value, type(exc).__name__, exc))
+
+
+@SETTINGS
+@given(st.text(max_size=20))
+def test_parse_date_only_raises_domain_error(raw: str):
+    try:
+        parse_occurred_on(raw)
+    except DomainError:
+        pass
+    except Exception as exc:  # noqa: BLE001
+        pytest.fail("日期输入 {!r} 抛出了 {}：{}".format(raw, type(exc).__name__, exc))
+
+
+@SETTINGS
+@given(st.dates())
+def test_parse_date_accepts_past_dates(value: date):
+    """过去与今天的日期都应该被接受，且原样返回。"""
+    if value > date.today():
+        return
+    assert parse_occurred_on(value) == value
