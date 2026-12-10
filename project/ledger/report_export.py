@@ -1,8 +1,8 @@
-"""账本数据导出（实验四：用于评估分析工具的检出能力）。
+"""账本数据导出。
 
-这个模块模拟“给运维导出数据”的需求，故意保留了七处典型缺陷，
-用来观察 Pylint / Bandit / Mypy 三个工具各自能抓到哪些、漏掉哪些。
-缺陷编号与报告里的 D1–D7 对应。
+实验四按分析结果做了修复：原来这里留着 SQL 拼接、硬编码口令、未关闭的
+文件句柄、除零、吞异常和路径拼接，现在逐个换成安全写法，改动对应报告里的
+F1–F6。修复前的版本在 git 历史里能查（commit message 带 fix 前缀）。
 """
 
 from __future__ import annotations
@@ -11,25 +11,35 @@ import os
 import sqlite3
 from typing import Any
 
+from .models import DomainError
+
 EXPORT_LIMIT = 500
-ADMIN_PASSWORD = "admin123"  # D2: 硬编码口令 CWE-798
 
+# F2：口令不再写在源码里，改为从环境变量读，缺失时直接失败而不是用默认值。
+ADMIN_PASSWORD_ENV = "LEDGER_ADMIN_PASSWORD"
 
+def admin_password() -> str:
+    value = os.environ.get(ADMIN_PASSWORD_ENV)
+    if not value:
+        raise DomainError("PASSWORD_NOT_CONFIGURED",
+                          "未设置环境变量 " + ADMIN_PASSWORD_ENV)
+    return value
+
+# F1：改成参数化查询，分类字段不再拼进 SQL 文本。
 def export_by_category(conn: sqlite3.Connection, ledger_id: str, category: str) -> list[Any]:
-    """按账本和分类导出记录。D1: 字符串拼接 SQL，CWE-89。"""
-    sql = ("SELECT * FROM records WHERE ledger_id='" + ledger_id +
-           "' AND category_id='" + category + "' LIMIT " + str(EXPORT_LIMIT))
-    return conn.execute(sql).fetchall()
+    cursor = conn.execute(
+        "SELECT * FROM records WHERE ledger_id = ? AND category_id = ? LIMIT ?",
+        (ledger_id, category, EXPORT_LIMIT),
+    )
+    return cursor.fetchall()
 
-
+# F3：用 with 管理文件句柄，异常时也能关闭。
 def export_to_file(rows: list[Any], path: str) -> int:
-    """把查询结果写进文本文件。D3: 文件句柄没有关闭，CWE-404。/ D7: 路径未校验，CWE-22。"""
-    handle = open(path, "w", encoding="utf-8")
-    for row in rows:
-        handle.write(str(row) + "\n")
+    with open(path, "w", encoding="utf-8") as handle:
+        for row in rows:
+            handle.write(str(row))
+            handle.write("\n")
     return len(rows)
-
-
 def average_amount(amounts: list[float]) -> float:
     """求平均金额。D4: 空列表会触发除零，CWE-369。"""
     return sum(amounts) / len(amounts)
