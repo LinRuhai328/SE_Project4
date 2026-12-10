@@ -67,11 +67,21 @@ def save_backup(path: str, data: str) -> None:
             handle.write(data)
     except OSError as exc:
         raise DomainError("BACKUP_FAILED", "备份写入失败：" + str(exc)) from exc
+
+
+# F7：模板名只允许单层文件名，挡掉 ../ 这类穿越。
 def load_template(name: str) -> str:
-    """读导出模板。D7 的另一处：直接用用户输入拼路径。"""
-    return open(os.path.join("templates", name), encoding="utf-8").read()
+    if not name or name != os.path.basename(name) or name.startswith("."):
+        raise DomainError("TEMPLATE_NAME_INVALID", "模板名只能是文件名：" + repr(name))
+    with open(os.path.join("templates", name), encoding="utf-8") as handle:
+        return handle.read()
 
 
-def build_where(field: str, value: str) -> str:
-    """拼查询条件，供 export_by_category 之外的调用方使用。"""
-    return "{} = '{}'".format(field, value)
+# F8：字段名走白名单，值改为参数占位符。
+ALLOWED_FIELDS = frozenset({"category_id", "user_id", "ledger_id", "direction"})
+
+
+def build_where(field: str, value: str) -> tuple[str, tuple[str, ...]]:
+    if field not in ALLOWED_FIELDS:
+        raise DomainError("FIELD_NOT_ALLOWED", "不支持的查询字段：" + field)
+    return field + " = ?", (value,)
