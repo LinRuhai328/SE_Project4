@@ -1,0 +1,50 @@
+{
+    "1": {
+        "CWE": "CWE-89",
+        "name": "SQLInjection",
+        "File": "ledger/report_export.py",
+        "Line": "20",
+        "At": "sql = (\"SELECT * FROM records WHERE ledger_id='\" + ledger_id +",
+        "Verified": "同 Bandit B608"
+    },
+    "2": {
+        "CWE": "CWE-798",
+        "name": "HardcodedPassword",
+        "File": "ledger/report_export.py",
+        "Line": "15",
+        "At": "ADMIN_PASSWORD = \"admin123\"  # D2: 硬编码口令 CWE-798",
+        "Verified": "同 Bandit B105"
+    },
+    "3": {
+        "CWE": "CWE-369",
+        "name": "DivideByZero",
+        "File": "ledger/report_export.py",
+        "Line": "35",
+        "At": "return sum(amounts) / len(amounts)",
+        "Verified": "传空列表抛 ZeroDivisionError（三个工具都没报）"
+    },
+    "4": {
+        "CWE": "CWE-476",
+        "name": "MissingKeyAccess",
+        "File": "ledger/report_export.py",
+        "Line": "40",
+        "At": "return record[\"category\"].upper()",
+        "Verified": "传不含 category 的字典抛 KeyError（三个工具都没报）"
+    },
+    "5": {
+        "CWE": "CWE-22",
+        "name": "PathTraversal",
+        "File": "ledger/report_export.py",
+        "Line": "54",
+        "At": "return open(os.path.join(\"templates\", name), encoding=\"utf-8\").read()",
+        "Verified": "name 传 ../ 开头可读到 templates 目录外的文件（三个工具都没报）"
+    },
+    "6": {
+        "CWE": "CWE-703",
+        "name": "UnhandledNaNInput",
+        "File": "ledger/models.py",
+        "Line": "116",
+        "At": "    if value <= 0:",
+        "Verified": "parse_amount('nan') 抛 decimal.InvalidOperation 而不是 DomainError，调用方按错误码处理时会漏掉这一类输入"
+    }
+}

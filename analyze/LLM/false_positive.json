@@ -1,0 +1,10 @@
+{
+    "1": {
+        "CWE": "-",
+        "name": "MissingTypeAnnotation",
+        "File": "ledger/report_export.py",
+        "Line": "11",
+        "At": "from typing import Any",
+        "Why": "模型一开始建议把所有 Any 换成具体类型，但导出的是 sqlite3.Row，字段随查询变化，写死类型反而错"
+    }
+}
