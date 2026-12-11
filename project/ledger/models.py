@@ -115,6 +115,8 @@ def parse_amount(raw: object) -> Decimal:
             value = Decimal(text)
         except (InvalidOperation, ValueError) as exc:
             raise DomainError("AMOUNT_INVALID", f"金额格式不正确：{raw}") from exc
+    if value.is_nan() or value.is_infinite():
+        raise DomainError("AMOUNT_NOT_FINITE", f"金额必须是有限数：{raw}")
     if value <= 0:
         raise DomainError("AMOUNT_NOT_POSITIVE", "金额必须大于 0")
     if value > MAX_AMOUNT:
