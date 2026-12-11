@@ -1,0 +1,40 @@
+name: Python Project CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    env:
+      PYTHONPATH: project
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest pytest-cov hypothesis
+
+      - name: Run unit tests
+        run: pytest test/unit -q
+
+      - name: Run integration tests
+        run: pytest test/integration -q
+
+      - name: Run fuzz tests
+        run: pytest test/fuzz -q
+
+      - name: Unit test coverage
+        run: pytest test/unit --cov=project/ledger --cov-report=term
