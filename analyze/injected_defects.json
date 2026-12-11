@@ -1,0 +1,61 @@
+{
+    "note": "本清单是主动植入的 7 处缺陷，用于测量各工具的检出能力。触发脚本见 test/analyze_verify.py，修复后复验见 test/analyze_after_fix.py。",
+    "records": {
+        "D1": {
+            "CWE": "CWE-89",
+            "name": "SQLInjection",
+            "File": "project/ledger/report_export.py",
+            "Line": "20",
+            "At": "sql = (\"SELECT * FROM records WHERE ledger_id='\" + ledger_id ...)",
+            "Trigger": "传 category 为 x' OR '1'='1，返回全部记录（正常参数只返回本账本）"
+        },
+        "D2": {
+            "CWE": "CWE-798",
+            "name": "HardcodedPassword",
+            "File": "project/ledger/report_export.py",
+            "Line": "15",
+            "At": "ADMIN_PASSWORD = \"admin123\"",
+            "Trigger": "静态可见，任何读到源码的人都能拿到口令"
+        },
+        "D3": {
+            "CWE": "CWE-404",
+            "name": "UnclosedFile",
+            "File": "project/ledger/report_export.py",
+            "Line": "27",
+            "At": "handle = open(path, \"w\", encoding=\"utf-8\")",
+            "Trigger": "gc 时抛 ResourceWarning: unclosed file"
+        },
+        "D4": {
+            "CWE": "CWE-369",
+            "name": "DivideByZero",
+            "File": "project/ledger/report_export.py",
+            "Line": "34",
+            "At": "return sum(amounts) / len(amounts)",
+            "Trigger": "传空列表抛 ZeroDivisionError"
+        },
+        "D5": {
+            "CWE": "CWE-476",
+            "name": "MissingKeyAccess",
+            "File": "project/ledger/report_export.py",
+            "Line": "39",
+            "At": "return record[\"category\"].upper()",
+            "Trigger": "传不含 category 的字典抛 KeyError"
+        },
+        "D6": {
+            "CWE": "CWE-703",
+            "name": "SwallowedException",
+            "File": "project/ledger/report_export.py",
+            "Line": "44",
+            "At": "except Exception: pass",
+            "Trigger": "写不存在的目录时不报错，调用方以为成功"
+        },
+        "D7": {
+            "CWE": "CWE-22",
+            "name": "PathTraversal",
+            "File": "project/ledger/report_export.py",
+            "Line": "54",
+            "At": "return open(os.path.join(\"templates\", name), ...)",
+            "Trigger": "name 传 ../ 开头可读到 templates 目录外的文件"
+        }
+    }
+}
