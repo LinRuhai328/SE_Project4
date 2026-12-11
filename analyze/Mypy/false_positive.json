@@ -1,0 +1,11 @@
+{
+    "1": {
+        "CWE": "-",
+        "name": "WrongTypeComparison_Unreachable",
+        "File": "ledger/models.py",
+        "Line": "122",
+        "At": "    if value.as_tuple().exponent < -2:",
+        "Tool": "operator",
+        "Why": "类型分析正确（Decimal 的 exponent 可能是 'n'/'N'/'F'），但运行期不可达：NaN 在上一行 value <= 0 就抛 InvalidOperation，根本到不了这里。工具指对了类型、指错了位置。"
+    }
+}
