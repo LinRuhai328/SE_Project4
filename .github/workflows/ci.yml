@@ -43,3 +43,15 @@ jobs:
 
       - name: Unit test coverage
         run: pytest test/unit --cov=project/ledger --cov-report=term
+
+      - name: Install analysis tools
+        run: pip install bandit pylint
+
+      - name: Run Bandit security scan
+        run: |
+          # B105 对 LEDGER_ADMIN_PASSWORD 是误报（那是环境变量名，不是口令明文），单独忽略
+          bandit -r project/ledger -s B105
+
+      - name: Run Pylint
+        run: |
+          pylint project/ledger --disable=C0114,C0115,C0116 --max-line-length=100 --fail-under=9
