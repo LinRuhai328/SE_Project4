@@ -30,6 +30,11 @@ jobs:
       - name: Run unit tests
         run: pytest test/unit -q
 
+      - name: Run project's original tests
+        run: |
+          cd project
+          pytest tests -q
+
       - name: Run integration tests
         run: pytest test/integration -q
 
