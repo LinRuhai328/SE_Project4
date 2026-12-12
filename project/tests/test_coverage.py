@@ -29,7 +29,7 @@ def test_cli_member_and_ledger_lifecycle(tmp_path: Path, capsys):
 
     _, inv = run(capsys, "--db", db, "member", "invite", "--ledger", lid,
                  "--user", owner["user_id"], "--email", "b@nju.edu.cn", "--role", "member")
-    run(capsys, "--db", db, "member", "accept", "--token", inv["token"], "--user", other["user_id"])
+    run(capsys, "--db", db, "member", "accept", f"--token={inv['token']}", "--user", other["user_id"])
 
     code, members = run(capsys, "--db", db, "member", "list", "--ledger", lid)
     assert code == 0 and len(members) == 2
@@ -60,7 +60,7 @@ def test_cli_record_review_chain(tmp_path: Path, capsys):
     lid = lg["ledger_id"]
     _, inv = run(capsys, "--db", db, "member", "invite", "--ledger", lid,
                  "--user", owner["user_id"], "--email", "b@nju.edu.cn", "--role", "admin")
-    run(capsys, "--db", db, "member", "accept", "--token", inv["token"], "--user", admin["user_id"])
+    run(capsys, "--db", db, "member", "accept", f"--token={inv['token']}", "--user", admin["user_id"])
     _, cat = run(capsys, "--db", db, "category", "add", "--ledger", lid,
                  "--user", owner["user_id"], "--name", "餐饮")
 

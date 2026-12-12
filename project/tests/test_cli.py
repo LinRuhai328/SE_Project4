@@ -31,7 +31,7 @@ def test_cli_full_flow(tmp_path: Path, capsys):
                        "--ledger", ledger["ledger_id"], "--user", owner["user_id"],
                        "--email", "b@nju.edu.cn", "--role", "admin")
     code, joined = run(capsys, "--db", db, "member", "accept",
-                       "--token", invite["token"], "--user", admin["user_id"])
+                       f"--token={invite['token']}", "--user", admin["user_id"])
     assert joined["role"] == "admin"
 
     code, cat = run(capsys, "--db", db, "category", "add",
