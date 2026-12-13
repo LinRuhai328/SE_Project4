@@ -7,3 +7,4 @@
 htmlcov/
 *.db
 实验四：软件分析、测试与修复.pdf
+.coverage_unit
