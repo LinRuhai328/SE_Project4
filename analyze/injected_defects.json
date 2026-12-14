@@ -1,5 +1,5 @@
 {
-    "note": "本清单是主动植入的 7 处缺陷，用于测量各工具的检出能力。触发脚本见 test/analyze_verify.py，修复后复验见 test/analyze_after_fix.py。",
+    "note": "本清单是主动植入的 7 处缺陷，用于测量各工具的检出能力。触发脚本见 test/analyze_verify.py，修复后复验见 test/analyze_after_fix.py。 行号以植入版（提交 7a3fcbe）为准；HEAD 是修复后的版本，行号已经变了。",
     "records": {
         "D1": {
             "CWE": "CWE-89",
@@ -29,7 +29,7 @@
             "CWE": "CWE-369",
             "name": "DivideByZero",
             "File": "project/ledger/report_export.py",
-            "Line": "34",
+            "Line": "35",
             "At": "return sum(amounts) / len(amounts)",
             "Trigger": "传空列表抛 ZeroDivisionError"
         },
@@ -37,7 +37,7 @@
             "CWE": "CWE-476",
             "name": "MissingKeyAccess",
             "File": "project/ledger/report_export.py",
-            "Line": "39",
+            "Line": "40",
             "At": "return record[\"category\"].upper()",
             "Trigger": "传不含 category 的字典抛 KeyError"
         },
@@ -45,7 +45,7 @@
             "CWE": "CWE-703",
             "name": "SwallowedException",
             "File": "project/ledger/report_export.py",
-            "Line": "44",
+            "Line": "48",
             "At": "except Exception: pass",
             "Trigger": "写不存在的目录时不报错，调用方以为成功"
         },

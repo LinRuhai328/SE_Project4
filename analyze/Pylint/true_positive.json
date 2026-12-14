@@ -12,8 +12,8 @@
         "CWE": "CWE-390",
         "name": "BroadExceptionCaught",
         "File": "ledger/report_export.py",
-        "Line": "45",
-        "At": "try:",
+        "Line": "48",
+        "At": "    except Exception:",
         "Tool": "W0718",
         "Verified": "与 Bandit B110 指向同一处，Pylint 只说异常太宽，没说被吞"
     }
