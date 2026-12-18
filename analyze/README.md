@@ -6,7 +6,7 @@ Python 项目对应的落点如下。
 | 任务书类别 | 本项目的工具 | 目录 |
 |---|---|---|
 | 静态分析 | Pylint（风格与结构）+ Bandit（安全） | `Pylint/`、`Bandit/` |
-| 大语言模型 | OpenAI Codex（gpt-5-codex） | `LLM/` |
+| 大语言模型 | OpenAI Codex（gpt-6） | `LLM/` |
 | 形式化验证 | 不可用，改用 Mypy 做类型检查 | `Mypy/` |
 
 ## 为什么有两个静态分析工具
